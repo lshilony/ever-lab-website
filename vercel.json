@@ -17,6 +17,11 @@
       "permanent": true
     },
     {
+      "source": "/womenprogram/",
+      "destination": "/womenprogram",
+      "permanent": true
+    },
+    {
       "source": "/ever-gift-card25",
       "destination": "/giftcard",
       "permanent": true
@@ -290,6 +295,10 @@
     {
       "source": "/giftcard",
       "destination": "/giftcard.html"
+    },
+    {
+      "source": "/womenprogram",
+      "destination": "/womenprogram.html"
     },
     {
       "source": "/thank-you",

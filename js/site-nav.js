@@ -80,6 +80,8 @@
       '.sn-links>li>a{font-size:18px}' + // was 13.5px, then 16px; user asked for 18px on desktop
       '.sn-right{display:flex;align-items:center;gap:16px;margin-inline-start:0}' +
     '}' +
+    // 8 menu links: on 1280-1439px tighten the spacing (font stays 18px) so nothing runs off the edge
+    '@media(min-width:1280px) and (max-width:1439px){.site-nav{gap:16px}.sn-links{gap:14px}}' +
     // ---- small screens: shrink logo like the homepage ----
     '@media(max-width:768px){' +
       '.site-nav{padding:16px 18px}.site-nav.scrolled{padding:12px 18px}' +
@@ -107,6 +109,7 @@
         // מסלולי היכרות הוסתר מהניווט. הדף נשמר לשימוש עתידי (tracks.html). להחזרה: בטלי את ההערה מהשורה הבאה.
         // '<li><a href="/tracks.html">מסלולי היכרות</a></li>' +
         '<li><a href="/bio-age.html">מבדק גיל ביולוגי</a></li>' +
+        '<li><a href="/womenprogram"><span style="font-family:Assistant,sans-serif">תוכנית נשים 40+</span></a></li>' +
         '<li><a href="/about.html">אודות</a></li>' +
         '<li><a href="/blog.html">בלוג</a></li>' +
         '<li><a href="/experiences.html">חבילות ומחירים</a></li>' +
@@ -118,11 +121,10 @@
       '</div>' +
       '<div class="sn-panel">' +
         '<a href="/#plan">תוכנית לונג’ביטי</a>' +
-        // תוכנית נשים 40+ הוסתרה מהניווט. הדף נשמר לשימוש עתידי (womenprogram.html). להחזרה: בטלי את ההערה מהשורה הבאה.
-        // '<a href="/womenprogram.html">תוכנית נשים 40+</a>' +
         // מסלולי היכרות הוסתר מהניווט. הדף נשמר לשימוש עתידי (tracks.html). להחזרה: בטלי את ההערה מהשורה הבאה.
         // '<a href="/tracks.html">מסלולי היכרות</a>' +
         '<a href="/bio-age.html">מבדק גיל ביולוגי</a>' +
+        '<a href="/womenprogram"><span style="font-family:Assistant,sans-serif">תוכנית נשים 40+</span></a>' +
         '<a href="/about.html">אודות</a>' +
         '<a href="/blog.html">בלוג</a>' +
         '<a href="/experiences.html">חבילות ומחירים</a>' +
