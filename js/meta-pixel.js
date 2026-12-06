@@ -81,7 +81,8 @@
     var href = a.getAttribute('href') || '';
     if (/arbox\.link|grow\.link/.test(href)) {
       var data = { currency: 'ILS' };
-      var v = priceNear(a); if (v) data.value = v;
+      // data-value on the link wins (e.g. the gift-page hero button, which sits outside a price card)
+      var v = Number(a.getAttribute('data-value')) || priceNear(a); if (v) data.value = v;
       try { fbq('track', 'InitiateCheckout', data); } catch (_) {}
     } else if (/wa\.me/.test(href) && (/\/giftcard/.test(location.pathname) ||
         /(לרכוש|רכישה|שובר)/.test((a.textContent || '') + ' ' + (a.getAttribute('aria-label') || '')))) {

@@ -140,7 +140,12 @@
       var mobile = window.matchMedia('(max-width: 768px)').matches;
       root.style.setProperty('--cookie-bar-h', (banner.offsetHeight + (mobile ? 0 : 16)) + 'px');
     };
+    // Anonymous count of the consent choice in Vercel Web Analytics (cookieless, no personal
+    // data), so we know what share of visitors the Meta pixel can measure at all.
+    // consent_bar_shown vs consent_accept / consent_reject / consent_custom_marketing_on|off.
+    var count = function (name) { try { if (window.va) window.va('event', { name: name }); } catch (e) {} };
     var showBanner = function () {
+      count('consent_bar_shown');
       banner.classList.add('is-visible'); banner.removeAttribute('aria-hidden');
       syncBarHeight(); root.classList.add('has-cookie-bar');
       window.addEventListener('resize', syncBarHeight);
@@ -178,19 +183,21 @@
 
     if (!readPrefs()) { setTimeout(showBanner, 800); }
 
-    banner.querySelector('[data-action="accept-all"]').addEventListener('click', function () { savePrefs({ analytics: true, marketing: true }); });
+    banner.querySelector('[data-action="accept-all"]').addEventListener('click', function () { count('consent_accept'); savePrefs({ analytics: true, marketing: true }); });
     banner.querySelectorAll('[data-action="reject-all"]').forEach(function (el) {
-      el.addEventListener('click', function () { savePrefs({ analytics: false, marketing: false }); });
+      el.addEventListener('click', function () { count('consent_reject'); savePrefs({ analytics: false, marketing: false }); });
     });
     banner.querySelector('[data-action="customize"]').addEventListener('click', openModal);
 
     modal.querySelector('[data-action="save"]').addEventListener('click', function () {
+      var marketing = modal.querySelector('#cookie-toggle-marketing').checked;
+      count(marketing ? 'consent_custom_marketing_on' : 'consent_custom_marketing_off');
       savePrefs({
         analytics: modal.querySelector('#cookie-toggle-analytics').checked,
-        marketing: modal.querySelector('#cookie-toggle-marketing').checked
+        marketing: marketing
       });
     });
-    modal.querySelector('[data-action="accept-all"]').addEventListener('click', function () { savePrefs({ analytics: true, marketing: true }); });
+    modal.querySelector('[data-action="accept-all"]').addEventListener('click', function () { count('consent_accept'); savePrefs({ analytics: true, marketing: true }); });
     modal.querySelector('[data-action="close"]').addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
