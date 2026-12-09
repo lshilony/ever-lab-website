@@ -23,18 +23,20 @@
   'transition:opacity .3s ease,visibility 0s .3s;touch-action:none}' +
 '.cookie-scrim.is-visible{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}' +
 'html.cookie-lock,html.cookie-lock body{overflow:hidden}' +
-'.cookie-banner{position:fixed;bottom:24px;left:50%;transform:translate(-50%,16px);width:calc(100% - 32px);max-width:440px;' +
-  'background:var(--paper,#F4F0EB);border-radius:20px;box-shadow:0 24px 70px rgba(20,20,20,.28);padding:24px 24px 20px;' +
+/* Desktop: a wide, low strip (text on the right, buttons on the left). Mobile: see the media query. */
+'.cookie-banner{position:fixed;bottom:20px;left:50%;transform:translate(-50%,16px);width:calc(100% - 40px);max-width:820px;' +
+  'background:var(--paper,#F4F0EB);border-radius:18px;box-shadow:0 20px 60px rgba(20,20,20,.28);padding:16px 22px;' +
   'z-index:1300;opacity:0;transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none;direction:rtl;' +
-  "display:flex;flex-direction:column;gap:14px;text-align:center;font-family:'Poppins','Assistant',sans-serif}" +
+  "display:flex;align-items:center;gap:24px;text-align:right;font-family:'Poppins','Assistant',sans-serif}" +
 '.cookie-banner.is-visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}' +
-".cookie-banner-title{margin:0;font-family:'Assistant','Poppins',sans-serif;font-weight:600;font-size:20px;line-height:1.3;color:var(--ink,#141414)}" +
-".cookie-banner-text{margin:0;font-weight:400;font-size:15px;line-height:1.6;color:var(--ink-soft,#3a3a3a)}" +
-'.cookie-banner-links{margin:0;font-size:13.5px;color:var(--ink-soft,#3a3a3a)}' +
+'.cookie-banner-body{flex:1;min-width:0}' +
+".cookie-banner-title{margin:0 0 3px;font-family:'Assistant','Poppins',sans-serif;font-weight:600;font-size:16px;line-height:1.3;color:var(--ink,#141414)}" +
+".cookie-banner-text{margin:0;font-weight:400;font-size:14px;line-height:1.5;color:var(--ink-soft,#3a3a3a)}" +
+'.cookie-banner-links{font-size:13px;white-space:nowrap}' +
 '.cookie-banner-links a,.cookie-link{font:inherit;color:var(--sage-deep,#6B8B70);text-decoration:underline;text-underline-offset:2px;' +
   'background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}' +
-'.cookie-banner-actions{display:flex;gap:10px}' +
-'.cookie-banner-actions .cookie-btn{flex:1;min-width:0;padding:13px 12px;font-size:15px}' +
+'.cookie-banner-actions{display:flex;gap:8px;flex:none}' +
+'.cookie-banner-actions .cookie-btn{min-width:112px;padding:11px 16px;font-size:14px}' +
 '.cookie-btn{font-family:inherit;font-weight:500;font-size:14px;letter-spacing:.01em;padding:11px 18px;border-radius:999px;border:1px solid;cursor:pointer;' +
   'transition:background-color .2s ease,color .2s ease,transform .2s ease;white-space:nowrap}' +
 '.cookie-btn-primary{background:var(--sage-deep,#6B8B70);color:#fff;border-color:var(--sage-deep,#6B8B70)}' +
@@ -72,8 +74,12 @@
 '.cookie-switch input:focus-visible + .cookie-switch-track{box-shadow:0 0 0 3px rgba(107,139,112,.25)}' +
 '.cookie-modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(20,20,20,.08)}' +
 '@media(max-width:768px){' +
-  '.cookie-banner{left:0;right:0;bottom:0;width:100%;max-width:none;transform:translateY(16px);border-radius:20px 20px 0 0;' +
-    'padding:22px 20px calc(18px + env(safe-area-inset-bottom,0px))}' +
+  '.cookie-banner{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;' +
+    'transform:translateY(16px);flex-direction:column;align-items:stretch;gap:10px;padding:13px 14px 12px}' +
+  '.cookie-banner-title{font-size:15px;margin-bottom:2px}' +
+  '.cookie-banner-text{font-size:13.5px;line-height:1.45}' +
+  '.cookie-banner-links{font-size:12.5px}' +
+  '.cookie-banner-actions .cookie-btn{flex:1;min-width:0;padding:10px 12px}' +
   '.cookie-banner.is-visible{transform:translateY(0)}' +
   '.cookie-modal-card{padding:26px 22px;max-height:calc(100vh - 32px)}.cookie-modal-title{font-size:24px}' +
   '.cookie-modal-foot{flex-direction:column-reverse}.cookie-modal-foot .cookie-btn{width:100%}' +
@@ -85,15 +91,17 @@
 '<div id="cookie-scrim" class="cookie-scrim" aria-hidden="true"></div>' +
 '<div id="cookie-banner" class="cookie-banner" role="dialog" aria-modal="true" aria-hidden="true" ' +
   'aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-text">' +
-  '<p id="cookie-banner-title" class="cookie-banner-title">רגע לפני שממשיכים</p>' +
-  '<p id="cookie-banner-text" class="cookie-banner-text">אנחנו משתמשים בעוגיות כדי לשפר את האתר ולמדוד את הפרסום שלנו. ' +
-    'אפשר לאשר או לסרב, והאתר יעבוד בכל מקרה.</p>' +
+  '<div class="cookie-banner-body">' +
+    '<p id="cookie-banner-title" class="cookie-banner-title">רגע לפני שממשיכים</p>' +
+    '<p id="cookie-banner-text" class="cookie-banner-text">אנחנו משתמשים בעוגיות כדי לתת לכם את החוויה הטובה ביותר באתר ' +
+      'ולהציג לכם הצעות שמתאימות לכם. ' +
+      '<span class="cookie-banner-links"><a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a> · ' +
+      '<button type="button" class="cookie-link" data-action="customize">הגדרות</button></span></p>' +
+  '</div>' +
   '<div class="cookie-banner-actions">' +
     '<button type="button" class="cookie-btn cookie-btn-primary" data-action="accept-all">אישור</button>' +
     '<button type="button" class="cookie-btn cookie-btn-secondary" data-action="reject-all">סירוב</button>' +
   '</div>' +
-  '<p class="cookie-banner-links"><a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות</a> · ' +
-    '<button type="button" class="cookie-link" data-action="customize">הגדרות</button></p>' +
 '</div>';
 
   var MODAL = '' +
@@ -159,9 +167,14 @@
         else if (!banner.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
       }
     };
+    // On the policy pages the visitor came to read (often from the prompt's own privacy link),
+    // the prompt stays a plain card: no dim, no scroll lock, no focus trap, so the text is readable.
+    var readingPage = /\/(privacy-policy|terms-and-conditions|refund-policy|accessibility)(\.html)?\/?$/.test(location.pathname);
+    if (readingPage) banner.setAttribute('aria-modal', 'false');
     var showBanner = function () {
       count('consent_bar_shown');
       banner.classList.add('is-visible'); banner.removeAttribute('aria-hidden');
+      if (readingPage) return;
       if (scrim) scrim.classList.add('is-visible');
       root.classList.add('cookie-lock');
       document.addEventListener('keydown', onKey);
