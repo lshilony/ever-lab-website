@@ -2999,6 +2999,10 @@
     nav { gap: 16px; }
     nav .topnav { gap: 14px; }
   }
+  /* "חוויית ספא והתחדשות" fits in one line from 1320px; on 1280-1319px it shows as "ספא והתחדשות" */
+  @media (min-width: 1280px) and (max-width: 1319px) {
+    .nav-lbl-long { display: none; }
+  }
 
   /* ───── Decorative city map (SVG, behind chapter text) ───── */
   .chapter-map-svg {

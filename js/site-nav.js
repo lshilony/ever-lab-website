@@ -82,6 +82,7 @@
     '}' +
     // 8 menu links: on 1280-1439px tighten the spacing (font stays 18px) so nothing runs off the edge
     '@media(min-width:1280px) and (max-width:1439px){.site-nav{gap:16px}.sn-links{gap:14px}}' +
+    '@media(min-width:1280px) and (max-width:1319px){.sn-lbl-long{display:none}}' +
     // ---- small screens: shrink logo like the homepage ----
     '@media(max-width:768px){' +
       '.site-nav{padding:16px 18px}.site-nav.scrolled{padding:12px 18px}' +
@@ -113,7 +114,10 @@
         '<li><a href="/about.html">אודות</a></li>' +
         '<li><a href="/blog.html">בלוג</a></li>' +
         '<li><a href="/experiences.html">חבילות ומחירים</a></li>' +
-        '<li><a href="/#faq">שאלות נפוצות</a></li>' +
+        // "חוויית" מוסתר בסרגל רק במסכים של 1280-1319px כדי שהתפריט ייכנס בשורה אחת (.sn-lbl-long ב-CSS למעלה)
+        '<li><a href="/giftcard" aria-label="חוויית ספא והתחדשות"><span class="sn-lbl-long">חוויית&nbsp;</span>ספא והתחדשות</a></li>' +
+        // שאלות נפוצות הוצא מהסרגל העליון במחשב כדי לפנות מקום לחוויית ספא והתחדשות. נשאר בתפריט המובייל למטה. להחזרה: בטלי את ההערה מהשורה הבאה.
+        // '<li><a href="/#faq">שאלות נפוצות</a></li>' +
         '<li><a href="/#contact">יצירת קשר</a></li>' +
       '</ul>' +
       '<div class="sn-right">' +
@@ -128,6 +132,7 @@
         '<a href="/about.html">אודות</a>' +
         '<a href="/blog.html">בלוג</a>' +
         '<a href="/experiences.html">חבילות ומחירים</a>' +
+        '<a href="/giftcard">חוויית ספא והתחדשות</a>' +
         '<a href="/#faq">שאלות נפוצות</a>' +
         '<a href="/#contact">יצירת קשר</a>' +
         '<a class="sn-panel-cta" href="/experiences.html">לפרטים נוספים ורכישה</a>' +

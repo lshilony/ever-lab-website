@@ -260,7 +260,10 @@
     <li><a href="about.html" class="topnav-link">אודות</a></li>
     <li><a href="blog.html" class="topnav-link">בלוג</a></li>
     <li><a href="experiences.html" class="topnav-link">חבילות ומחירים</a></li>
-    <li><a href="#faq" class="topnav-link" data-target="faq">שאלות נפוצות</a></li>
+    <!-- "חוויית" מוסתר בסרגל רק במסכים של 1280-1319px כדי שהתפריט ייכנס בשורה אחת (CSS: .nav-lbl-long ב-css/home.css) -->
+    <li><a href="/giftcard" class="topnav-link" aria-label="חוויית ספא והתחדשות"><span class="nav-lbl-long">חוויית&nbsp;</span>ספא והתחדשות</a></li>
+    <!-- שאלות נפוצות הוצא מהסרגל העליון במחשב כדי לפנות מקום לחוויית ספא והתחדשות. הוא נשאר בדף הבית ובתפריט המובייל. להחזרה: בטלי את ההערה מהשורה הבאה. -->
+    <!-- <li><a href="#faq" class="topnav-link" data-target="faq">שאלות נפוצות</a></li> -->
     <li><a href="#contact" class="topnav-link" data-target="contact">יצירת קשר</a></li>
   </ul>
   <a href="experiences.html" class="nav-cta"><span>לפרטים נוספים ורכישה</span> <span class="arr">←</span></a>
@@ -1649,6 +1652,13 @@
         <circle cx="8" cy="8" r="1.4"/>
       </svg>
       <span class="fnav-label">חבילות ומחירים</span>
+    </a>
+    <a href="/giftcard" class="fnav-item" aria-label="חוויית ספא והתחדשות">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 l1.6 4.4 L18 9 l-4.4 1.6 L12 15 l-1.6 -4.4 L6 9 l4.4 -1.6 Z"/>
+        <path d="M18.5 14.5 l.8 2.2 2.2 .8 -2.2 .8 -.8 2.2 -.8 -2.2 -2.2 -.8 2.2 -.8 Z"/>
+      </svg>
+      <span class="fnav-label">חוויית ספא והתחדשות</span>
     </a>
     <a href="#faq" class="fnav-item" data-target="faq" aria-label="שאלות נפוצות">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
