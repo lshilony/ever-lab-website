@@ -236,7 +236,7 @@ footer .tag{font-family:'Poppins',sans-serif;letter-spacing:.1em;color:var(--sag
       var qs = new URLSearchParams(location.search);
       var item = qs.get('item');
       var amt = (qs.get('amount') || qs.get('sum') || '').replace(/[^\d.]/g, '');
-      var map = { couple: 'חוויה זוגית', single: 'חוויה ליחיד' };
+      var map = { couple: 'חוויה זוגית', couple690: 'חווית רוגע זוגית', single: 'חוויה ליחיד' };
       var label = item ? (map[item] || decodeURIComponent(item)) : '';
       if (label || amt) {
         var el = document.querySelector('.ty-order');
@@ -245,7 +245,7 @@ footer .tag{font-family:'Poppins',sans-serif;letter-spacing:.1em;color:var(--sag
           el.hidden = false;
         }
       }
-      if (item === 'couple' || item === 'single') {
+      if (item === 'couple' || item === 'couple690' || item === 'single') {
         var base = '/img/gift-voucher-' + item;
         document.querySelectorAll('.js-voucher').forEach(function (a) {
           a.href = base + '.png';
