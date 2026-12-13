@@ -237,6 +237,17 @@ footer .tag{font-family:'Poppins',sans-serif;letter-spacing:.1em;color:var(--sag
       var item = qs.get('item');
       var amt = (qs.get('amount') || qs.get('sum') || '').replace(/[^\d.]/g, '');
       var map = { couple: 'חוויה זוגית', couple690: 'חווית רוגע זוגית', single: 'חוויה ליחיד' };
+      // Current package prices. They win over Grow's amount=, which can lag behind a price change
+      // (couple690 went from 690 to 780 ₪ on 2026-12-13). The corrected amount is written back to the
+      // URL so js/meta-pixel.js (deferred, runs after this) reports the same value in Purchase.
+      var PRICES = { couple: 990, couple690: 780, single: 640 };
+      if (item && PRICES[item]) {
+        amt = String(PRICES[item]);
+        if (qs.get('amount') !== amt) {
+          qs.set('amount', amt);
+          try { history.replaceState(null, '', location.pathname + '?' + qs.toString() + location.hash); } catch (e) {}
+        }
+      }
       var label = item ? (map[item] || decodeURIComponent(item)) : '';
       if (label || amt) {
         var el = document.querySelector('.ty-order');
